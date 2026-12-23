@@ -74,15 +74,17 @@ export function initFirebaseAnalytics(): void {
   const app = getFirebaseApp();
   if (!app) return;
   analyticsInitStarted = true;
-  void isAnalyticsSupported()
-    .then((supported) => {
-      if (supported) {
-        getAnalytics(app);
-      }
-    })
-    .catch(() => {
-      // Ignore analytics init failures (e.g. ad blockers or restricted browsers)
-    });
+  window.setTimeout(() => {
+    void isAnalyticsSupported()
+      .then((supported) => {
+        if (supported) {
+          getAnalytics(app);
+        }
+      })
+      .catch(() => {
+        // Ignore analytics init failures (e.g. ad blockers or restricted browsers)
+      });
+  }, 2000);
 }
 
 function getDb(): Firestore | null {

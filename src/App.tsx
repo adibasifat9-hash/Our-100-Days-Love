@@ -31,18 +31,27 @@ export default function App() {
     timersRef.current = [];
   }, []);
 
-  // Preload all crisp HD assets upfront so animations run without flicker
+  // Preload only the essential Page 1 envelope-open layers so initial load stays fast and light (never bursts 21+ requests!)
   useEffect(() => {
-    const urls = Object.values(ENVELOPE_ASSETS);
+    const essential = [
+      ENVELOPE_ASSETS.cleanCover,
+      ENVELOPE_ASSETS.envelopeFlap,
+      ENVELOPE_ASSETS.ribbonLeft,
+      ENVELOPE_ASSETS.ribbonRight,
+      ENVELOPE_ASSETS.waxSeal,
+    ];
     let cancelled = false;
     let loaded = 0;
+    const readyTimer = window.setTimeout(() => {
+      if (!cancelled) setImagesReady(true);
+    }, 350);
 
-    urls.forEach((src) => {
+    essential.forEach((src) => {
       const img = new Image();
       img.decoding = 'async';
       const done = () => {
         loaded += 1;
-        if (!cancelled && loaded >= urls.length) {
+        if (!cancelled && loaded >= essential.length) {
           setImagesReady(true);
         }
       };
@@ -53,6 +62,7 @@ export default function App() {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(readyTimer);
       clearSequenceTimers();
       clearFadeTimer();
     };
@@ -167,7 +177,7 @@ export default function App() {
         ref={audioRef}
         src={BG_MUSIC_SRC}
         loop
-        preload="auto"
+        preload="metadata"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => {

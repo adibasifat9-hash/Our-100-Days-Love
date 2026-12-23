@@ -521,26 +521,28 @@ export const WishEnvelope: React.FC<WishEnvelopeProps> = ({
           />
         )}
 
-        {/* Layer 8: Full Crisp Custom Second Page ("আঁচলের সুতো") */}
-        <div
-          className="absolute inset-0 w-full h-full transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-          style={{
-            zIndex: 40,
-            opacity: showFullReveal ? 1 : 0,
-            pointerEvents: stage === 'opened' ? 'auto' : 'none',
-            transform: showFullReveal ? 'scale(1)' : 'scale(0.94)',
-            transitionDelay: stage === 'reveal' ? '140ms' : '0ms',
-          }}
-        >
-          <WishLetterPage
-            onClose={onClose}
-            muted={muted}
-            onToggleMute={onToggleMute}
-            isPlaying={isPlaying}
-            onTogglePlayPause={onTogglePlayPause}
-            isActive={stage === 'opened'}
-          />
-        </div>
+        {/* Layer 8: Full Crisp Custom Second Page ("আঁচলের সুতো") — mounted only once opening starts to avoid burst image fetches on Page 1 */}
+        {(stage === 'flap' || stage === 'reveal' || stage === 'opened') && (
+          <div
+            className="absolute inset-0 w-full h-full transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+            style={{
+              zIndex: 40,
+              opacity: showFullReveal ? 1 : 0,
+              pointerEvents: stage === 'opened' ? 'auto' : 'none',
+              transform: showFullReveal ? 'scale(1)' : 'scale(0.94)',
+              transitionDelay: stage === 'reveal' ? '140ms' : '0ms',
+            }}
+          >
+            <WishLetterPage
+              onClose={onClose}
+              muted={muted}
+              onToggleMute={onToggleMute}
+              isPlaying={isPlaying}
+              onTogglePlayPause={onTogglePlayPause}
+              isActive={stage === 'opened'}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
