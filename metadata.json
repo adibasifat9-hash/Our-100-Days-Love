@@ -1,0 +1,6 @@
+{
+  "name": "সিফাত ও আদিবা — ভালোবাসার একশো দিন",
+  "description": "An interactive romantic wish envelope experience celebrating 100 days of Sifat and Adiba.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

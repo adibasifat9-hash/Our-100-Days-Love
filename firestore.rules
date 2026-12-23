@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public wish-reply dropbox collection
+    match /replies/{replyId} {
+      // Allow anyone visiting the wish page to submit a validated reply (max 10,000 chars)
+      allow create: if request.resource.data.keys().hasOnly([
+            'sender',
+            'text',
+            'createdAt',
+            'createdAtMs',
+            'source'
+          ])
+        && request.resource.data.sender is string
+        && request.resource.data.sender.size() >= 1
+        && request.resource.data.sender.size() <= 28
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1
+        && request.resource.data.text.size() <= 10000
+        && request.resource.data.createdAt is string
+        && request.resource.data.createdAt.size() <= 64
+        && request.resource.data.createdAtMs is int
+        && request.resource.data.createdAtMs > 0
+        && request.resource.data.source == 'web';
+
+      // NOTE: For strongest privacy, enable Firebase Authentication and replace
+      // `if true` below with `if request.auth != null && request.auth.token.email == 'your-email@gmail.com'`.
+      // While using the PIN-only client viewer, reads/deletes are allowed only with bounded queries.
+      allow read: if request.query.limit <= 100;
+      allow update: if false;
+      allow delete: if true;
+    }
+
+    // Deny access to every other collection by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

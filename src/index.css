@@ -1,0 +1,1028 @@
+@import "tailwindcss";
+
+:root {
+  --parchment-light: #fdf4e7;
+  --parchment-base: #f9ebd8;
+  --parchment-deep: #edd7ba;
+  --maroon-ink: #6a1019;
+  --maroon-soft: #8d2932;
+  --antique-gold: #c88d2c;
+  --glass-fill: rgba(255, 250, 243, 0.56);
+  --glass-fill-strong: rgba(255, 250, 243, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 50px -20px rgba(92, 24, 28, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--parchment-base);
+    color: var(--maroon-ink);
+    font-family: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display-bn {
+  font-family: "Galada", "Noto Serif Bengali", serif;
+}
+
+.font-serif-bn {
+  font-family: "Noto Serif Bengali", Georgia, serif;
+}
+
+.font-sans-bn {
+  font-family: "Hind Siliguri", sans-serif;
+}
+
+.font-letter-bn {
+  font-family: "Tiro Bangla", "Noto Serif Bengali", Georgia, serif;
+}
+
+/* Crisp glassmorphic surfaces */
+.glass-panel {
+  background: var(--glass-fill);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-control {
+  background: var(--glass-fill-strong);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 10px 26px -10px rgba(92, 24, 28, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Delicate ambient background */
+.ambient-canvas {
+  background:
+    radial-gradient(62% 52% at 18% 18%, rgba(255, 232, 206, 0.95) 0%, rgba(255, 232, 206, 0) 70%),
+    radial-gradient(56% 48% at 84% 24%, rgba(247, 210, 202, 0.55) 0%, rgba(247, 210, 202, 0) 70%),
+    radial-gradient(60% 55% at 52% 92%, rgba(235, 198, 148, 0.42) 0%, rgba(235, 198, 148, 0) 72%),
+    linear-gradient(155deg, #fdf6ec 0%, #f6e7d4 52%, #eed7be 100%);
+}
+
+/* Subtle inviting breath & specular ring on the red wax seal */
+@keyframes seal-breathe {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 8px 14px rgba(84, 14, 18, 0.28));
+  }
+  50% {
+    transform: scale(1.032);
+    filter: drop-shadow(0 12px 22px rgba(154, 30, 34, 0.42));
+  }
+}
+
+@keyframes halo-ripple {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes ambient-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes ribbon-shimmer {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translateX(-100%) skewX(-18deg);
+  }
+  50% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes petal-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(var(--s)) rotate(var(--rot));
+  }
+}
+
+@keyframes gentle-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) scale(1.004);
+  }
+}
+
+@keyframes reveal-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  45% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+.seal-idle {
+  animation: seal-breathe 2.9s ease-in-out infinite;
+}
+
+.seal-halo {
+  animation: halo-ripple 2.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.seal-halo-delay {
+  animation: halo-ripple 2.9s cubic-bezier(0.22, 1, 0.36, 1) 1.05s infinite;
+}
+
+.envelope-float {
+  animation: ambient-float 5.5s ease-in-out infinite;
+}
+
+.petal-particle {
+  animation: petal-drift var(--dur) cubic-bezier(0.16, 1, 0.3, 1) var(--delay) forwards;
+}
+
+.revealed-card-breath {
+  animation: gentle-bob 6s ease-in-out infinite;
+}
+
+.reveal-burst {
+  animation: reveal-glow 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Staggered twinkling & heartbeat pulse for the three floating red hearts */
+@keyframes heart-twinkle {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 0 rgba(196, 36, 44, 0));
+  }
+  22% {
+    transform: scale(1.14) translate3d(0, -3px, 0);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(214, 52, 60, 0.55));
+  }
+  38% {
+    transform: scale(0.98) translate3d(0, -1px, 0);
+    opacity: 0.78;
+    filter: drop-shadow(0 0 3px rgba(214, 52, 60, 0.25));
+  }
+  56% {
+    transform: scale(1.1) translate3d(0, -2px, 0);
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(214, 52, 60, 0.42));
+  }
+  78% {
+    transform: scale(0.96) translate3d(0, 0, 0);
+    opacity: 0.84;
+    filter: drop-shadow(0 0 0 rgba(196, 36, 44, 0));
+  }
+}
+
+/* Smooth in-place rotation for the wax seal while ribbons glide apart */
+@keyframes seal-spin-hold {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    filter: drop-shadow(0 8px 14px rgba(84, 14, 18, 0.28));
+  }
+  12% {
+    transform: translate3d(0, 0, 0) scale(0.95) rotate(-18deg);
+    filter: drop-shadow(0 6px 10px rgba(84, 14, 18, 0.26));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.06) rotate(720deg);
+    filter: drop-shadow(0 14px 24px rgba(120, 22, 26, 0.36));
+  }
+}
+
+/* Subtle gold brush glow behind marked date */
+@keyframes date-glow {
+  0%, 100% {
+    box-shadow: 0 4px 18px -6px rgba(200, 141, 44, 0.35);
+  }
+  50% {
+    box-shadow: 0 6px 24px -4px rgba(200, 141, 44, 0.58);
+  }
+}
+
+/* Cascading light-wave glow for the three downward Scroll Now arrows */
+@keyframes scroll-arrow-glow {
+  0%, 100% {
+    opacity: 0.22;
+    transform: translate3d(0, -1px, 0);
+    filter: drop-shadow(0 0 0 rgba(106, 16, 25, 0));
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0);
+    filter: drop-shadow(0 0 6px rgba(200, 141, 44, 0.65));
+  }
+  68% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0);
+    filter: drop-shadow(0 0 2px rgba(200, 141, 44, 0.2));
+  }
+}
+
+/* Clear white Liquid Glass pill surface */
+.liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.2) 52%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 10px 26px -10px rgba(74, 20, 26, 0.22),
+    0 2px 6px -2px rgba(74, 20, 26, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Slim floating Liquid Glass top bar */
+.liquid-glass-header {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 248, 0.68) 0%,
+    rgba(252, 244, 234, 0.46) 55%,
+    rgba(255, 250, 243, 0.58) 100%
+  );
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 8px 24px -12px rgba(74, 20, 26, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(140, 91, 66, 0.08);
+}
+
+.heart-twinkle-1 {
+  animation: heart-twinkle 2.4s ease-in-out 0s infinite;
+}
+
+.heart-twinkle-2 {
+  animation: heart-twinkle 2.7s ease-in-out 0.65s infinite;
+}
+
+.heart-twinkle-3 {
+  animation: heart-twinkle 2.2s ease-in-out 1.25s infinite;
+}
+
+.seal-spinning {
+  animation: seal-spin-hold 1380ms cubic-bezier(0.32, 0.08, 0.26, 1) forwards;
+}
+
+.date-mark-glow {
+  animation: date-glow 3.4s ease-in-out infinite;
+}
+
+.scroll-arrow-1 {
+  animation: scroll-arrow-glow 1.5s ease-in-out 0s infinite;
+}
+
+.scroll-arrow-2 {
+  animation: scroll-arrow-glow 1.5s ease-in-out 0.24s infinite;
+}
+
+.scroll-arrow-3 {
+  animation: scroll-arrow-glow 1.5s ease-in-out 0.48s infinite;
+}
+
+/* Native app-like invisible scrollbar for the scrollable wish card */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Continuous red ribbon heart slow-motion self-drawing transition */
+.heart-thread-path-draw {
+  transition: stroke-dashoffset 3200ms cubic-bezier(0.25, 0.08, 0.22, 1);
+}
+
+.heart-thread-path-reset {
+  transition: stroke-dashoffset 0ms linear;
+}
+
+/* Bidirectional scroll section enter / exit motion */
+.scroll-reveal-item {
+  transition:
+    opacity 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.scroll-out-up {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0) scale(0.96);
+}
+
+.scroll-out-down {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.96);
+}
+
+/* Playful glass speech bubble spring popup from the groom's mouth */
+.speech-bubble-pop {
+  transition:
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1.32, 0.36, 1);
+  transform-origin: left center;
+}
+
+.speech-bubble-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 520ms;
+}
+
+.speech-bubble-hidden {
+  opacity: 0;
+  transform: translate3d(-10px, 6px, 0) scale(0.76);
+  transition-delay: 0ms;
+}
+
+/* Subtle gentle float on the popped speech bubble */
+@keyframes bubble-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.bubble-float {
+  animation: bubble-drift 3.8s ease-in-out 1.1s infinite;
+}
+
+/* Smooth rotating music logo disc inside the glassmorphic music banner */
+@keyframes music-disc-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-disc-spin {
+  animation: music-disc-rotate 6.5s linear infinite;
+  will-change: transform;
+}
+
+.music-disc-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle breathing halo on the pinned music button when audio plays */
+.music-banner-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 248, 0.78) 0%,
+    rgba(250, 238, 224, 0.56) 55%,
+    rgba(255, 249, 240, 0.72) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 14px 32px -14px rgba(74, 20, 26, 0.28),
+    0 2px 8px -2px rgba(200, 141, 44, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(140, 91, 66, 0.1);
+}
+
+.music-banner-panel {
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1.18, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.music-banner-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.music-banner-closed {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(0.95);
+  pointer-events: none;
+}
+
+/* Crisp hanging pendulum animation for the wooden signboard (zero zooming/blur!) */
+.signboard-reveal {
+  transition:
+    opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: 50% 4%;
+}
+
+.signboard-visible {
+  opacity: 1;
+  transform: rotate(0deg);
+  transition-delay: 180ms;
+}
+
+.signboard-hidden {
+  opacity: 0;
+  transform: rotate(-3.5deg);
+  transition-delay: 0ms;
+}
+
+@keyframes signboard-reading-sway {
+  0%, 100% {
+    transform: rotate(-2.1deg);
+  }
+  50% {
+    transform: rotate(2.1deg);
+  }
+}
+
+.signboard-sway {
+  animation: signboard-reading-sway 3.2s ease-in-out 750ms infinite;
+  transform-origin: 50% 4%;
+}
+
+/* Subtle glassmorphic plank shine sweep during reading */
+@keyframes board-glass-sheen {
+  0%, 62%, 100% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.42;
+  }
+  88% {
+    transform: translateX(210%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.board-sheen-sweep {
+  animation: board-glass-sheen 6.2s ease-in-out 1.4s infinite;
+}
+
+/* Right-to-left heartbeat crimson thread self-draw + subtle living pulse glow */
+.heartbeat-thread-draw {
+  transition: stroke-dashoffset 2800ms cubic-bezier(0.24, 0.08, 0.22, 1);
+}
+
+.heartbeat-thread-reset {
+  transition: stroke-dashoffset 0ms linear;
+}
+
+@keyframes heartbeat-crimson-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(168, 16, 30, 0));
+  }
+  18% {
+    filter: drop-shadow(0 0 7px rgba(184, 14, 30, 0.58));
+  }
+  30% {
+    filter: drop-shadow(0 0 2px rgba(184, 14, 30, 0.2));
+  }
+  44% {
+    filter: drop-shadow(0 0 9px rgba(184, 14, 30, 0.68));
+  }
+  68% {
+    filter: drop-shadow(0 0 0 rgba(168, 16, 30, 0));
+  }
+}
+
+.heartbeat-glow-active {
+  animation: heartbeat-crimson-pulse 2.2s ease-in-out 2.5s infinite;
+}
+
+/* Unique staggered line-by-line letter reveal for Card 2 ("তোমার সাথে প্রথম দেখা") */
+.letter-stagger-item {
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 700ms ease;
+}
+
+.letter-stagger-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0px);
+}
+
+.letter-stagger-out {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  filter: blur(2.5px);
+}
+
+/* Tangled looping crimson thread slow draw animation */
+.tangled-thread-draw {
+  transition: stroke-dashoffset 3200ms cubic-bezier(0.24, 0.08, 0.22, 1);
+}
+
+.tangled-thread-reset {
+  transition: stroke-dashoffset 0ms linear;
+}
+
+/* Subtle gentle sigh/float animation for sad Sifat illustration */
+@keyframes sad-sigh-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(0.4deg);
+  }
+}
+
+.sad-boy-float {
+  animation: sad-sigh-float 4.2s ease-in-out infinite;
+}
+
+/* Unique red glassmorphic nakshi-kantha floral crest */
+.crimson-glass-crest {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 236, 238, 0.72) 0%,
+    rgba(255, 248, 246, 0.42) 50%,
+    rgba(248, 214, 218, 0.62) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 12px 28px -12px rgba(140, 16, 28, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(158, 16, 30, 0.14);
+}
+
+/* Gentle breathing pulse on the white "সুতার উপর ক্লিক করো" prompt */
+@keyframes thread-prompt-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 10px 26px -6px rgba(58, 6, 12, 0.52), 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.045);
+    box-shadow: 0 14px 32px -6px rgba(58, 6, 12, 0.64), 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+.thread-prompt-btn {
+  animation: thread-prompt-pulse 2.3s ease-in-out infinite;
+}
+
+/* Crumple-and-tear animations splitting crimson thread bands right down the middle */
+@keyframes tear-left-crumple {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(-12%, -3%, 0) rotate(-6deg) scale(0.94, 0.88);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translate3d(-68%, var(--ty, 10px), 0) rotate(var(--rot, -22deg)) scale(0.72, 0.78);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-125%, calc(var(--ty, 10px) * 1.4), 0) rotate(calc(var(--rot, -22deg) * 1.3)) scale(0.55, 0.65);
+  }
+}
+
+@keyframes tear-right-crumple {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(12%, -3%, 0) rotate(6deg) scale(0.94, 0.88);
+  }
+  65% {
+    opacity: 0.9;
+    transform: translate3d(68%, var(--ty, 10px), 0) rotate(var(--rot, 22deg)) scale(0.72, 0.78);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(125%, calc(var(--ty, 10px) * 1.4), 0) rotate(calc(var(--rot, 22deg) * 1.3)) scale(0.55, 0.65);
+  }
+}
+
+.tear-left-anim {
+  animation: tear-left-crumple 920ms cubic-bezier(0.32, 0.04, 0.2, 1) forwards;
+  transform-origin: left center;
+}
+
+.tear-right-anim {
+  animation: tear-right-crumple 920ms cubic-bezier(0.32, 0.04, 0.2, 1) forwards;
+  transform-origin: right center;
+}
+
+/* Right-to-left continuous 3-heart crimson thread draw + gentle living shimmer */
+.triple-heart-thread-draw {
+  transition: stroke-dashoffset 3400ms cubic-bezier(0.24, 0.08, 0.22, 1);
+}
+
+.triple-heart-thread-reset {
+  transition: stroke-dashoffset 0ms linear;
+}
+
+@keyframes triple-heart-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 0 rgba(168, 16, 30, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(188, 18, 34, 0.56));
+  }
+}
+
+.triple-heart-glow-active {
+  animation: triple-heart-glow 2.6s ease-in-out 3.1s infinite;
+}
+
+/* Subtle warm float on Humayun Faridi cartoon portrait cameo */
+@keyframes portrait-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.portrait-gentle-float {
+  animation: portrait-float 4.4s ease-in-out infinite;
+}
+
+/* Bracketed Humayun Faridi quote box entrance & subtle warm shimmer */
+.quote-bracket-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 236, 0.85) 0%,
+    rgba(250, 231, 206, 0.72) 55%,
+    rgba(255, 244, 228, 0.82) 100%
+  );
+  box-shadow:
+    0 12px 28px -16px rgba(110, 14, 25, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  transition:
+    opacity 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 880ms cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.quote-bracket-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.quote-bracket-out {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.95);
+}
+
+/* Joyful floating mini hearts rising gently beside the special-day couple */
+@keyframes special-heart-drift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.75) rotate(0deg);
+  }
+  25% {
+    opacity: 0.92;
+  }
+  75% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--hx, 8px), -26px, 0) scale(1.08) rotate(var(--hrot, 12deg));
+  }
+}
+
+.special-heart-1 {
+  animation: special-heart-drift 3.4s ease-in-out 0s infinite;
+}
+
+.special-heart-2 {
+  animation: special-heart-drift 3.9s ease-in-out 1.1s infinite;
+}
+
+.special-heart-3 {
+  animation: special-heart-drift 3.6s ease-in-out 2.1s infinite;
+}
+
+/* Soft celebratory golden-rose glow pulse on the "তুমি হ্যাঁ বললে!" climax line */
+@keyframes yes-moment-pulse {
+  0%, 100% {
+    background-color: rgba(200, 141, 44, 0.14);
+    box-shadow: 0 2px 12px -4px rgba(176, 20, 34, 0.18);
+  }
+  50% {
+    background-color: rgba(200, 141, 44, 0.28);
+    box-shadow: 0 4px 18px -2px rgba(176, 20, 34, 0.34);
+  }
+}
+
+.yes-moment-highlight {
+  animation: yes-moment-pulse 2.8s ease-in-out infinite;
+}
+
+/* Glossy crystal liquid-glass banner for the Ending Page ("এবার শুধু আমাদের গল্প") */
+.glossy-story-banner {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 236, 238, 0.44) 45%,
+    rgba(255, 248, 236, 0.62) 78%,
+    rgba(248, 212, 218, 0.56) 100%
+  );
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 44px -18px rgba(124, 14, 26, 0.28),
+    0 4px 12px -4px rgba(200, 141, 44, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(164, 24, 38, 0.12);
+}
+
+@keyframes glossy-sheen-sweep {
+  0%, 55%, 100% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.65;
+  }
+  86% {
+    transform: translateX(230%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.glossy-sheen-layer {
+  animation: glossy-sheen-sweep 5.4s ease-in-out 0.8s infinite;
+}
+
+@keyframes ending-heart-beat {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(176, 18, 34, 0));
+  }
+  20% {
+    transform: scale(1.18);
+    filter: drop-shadow(0 0 10px rgba(196, 22, 40, 0.52));
+  }
+  38% {
+    transform: scale(1.04);
+  }
+  56% {
+    transform: scale(1.14);
+    filter: drop-shadow(0 0 8px rgba(196, 22, 40, 0.42));
+  }
+}
+
+.ending-heart-beat {
+  animation: ending-heart-beat 2.6s ease-in-out infinite;
+}
+
+/* Soft floating charm for the small red-postbox illustration */
+@keyframes postbox-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.postbox-gentle-float {
+  animation: postbox-float 4.2s ease-in-out infinite;
+}
+
+/* Unique translucent liquid-glass comment trigger & saved reply cards */
+.reply-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 244, 232, 0.48) 52%,
+    rgba(252, 228, 230, 0.56) 100%
+  );
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 18px 38px -18px rgba(108, 16, 26, 0.24),
+    0 4px 12px -4px rgba(200, 141, 44, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(140, 20, 32, 0.08);
+}
+
+/* Floating keyboard-safe glass composer dock */
+.reply-composer-dock {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 252, 248, 0.92) 0%,
+    rgba(253, 240, 228, 0.88) 58%,
+    rgba(252, 226, 230, 0.9) 100%
+  );
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 -12px 40px -14px rgba(92, 14, 24, 0.34),
+    0 18px 46px -18px rgba(92, 14, 24, 0.3),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  animation: composer-rise 320ms cubic-bezier(0.22, 1.18, 0.36, 1) forwards;
+}
+
+@keyframes composer-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Celebratory send-burst heart float when a reply is posted */
+@keyframes sent-heart-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.5);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 12px), -54px, 0) scale(0.85);
+  }
+}
+
+.sent-heart-burst {
+  animation: sent-heart-pop 1150ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+/* Separate PIN-locked glassmorphic secret comments page */
+.secret-glass-page {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 251, 245, 0.9) 0%,
+    rgba(250, 236, 222, 0.84) 50%,
+    rgba(248, 222, 226, 0.88) 100%
+  );
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 26px 64px -22px rgba(68, 12, 20, 0.44),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  animation: composer-rise 280ms cubic-bezier(0.22, 1.12, 0.36, 1) forwards;
+}
+
+@keyframes pin-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-10px, 0, 0);
+  }
+  36% {
+    transform: translate3d(9px, 0, 0);
+  }
+  54% {
+    transform: translate3d(-7px, 0, 0);
+  }
+  72% {
+    transform: translate3d(5px, 0, 0);
+  }
+  88% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+.pin-shake {
+  animation: pin-shake 400ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-idle,
+  .seal-halo,
+  .seal-halo-delay,
+  .envelope-float,
+  .revealed-card-breath,
+  .petal-particle,
+  .heart-twinkle-1,
+  .heart-twinkle-2,
+  .heart-twinkle-3,
+  .seal-spinning,
+  .date-mark-glow,
+  .scroll-arrow-1,
+  .scroll-arrow-2,
+  .scroll-arrow-3,
+  .bubble-float,
+  .music-disc-spin,
+  .signboard-sway,
+  .board-sheen-sweep,
+  .heartbeat-glow-active,
+  .sad-boy-float,
+  .thread-prompt-btn,
+  .tear-left-anim,
+  .tear-right-anim,
+  .triple-heart-glow-active,
+  .portrait-gentle-float,
+  .special-heart-1,
+  .special-heart-2,
+  .special-heart-3,
+  .yes-moment-highlight,
+  .glossy-sheen-layer,
+  .ending-heart-beat,
+  .postbox-gentle-float,
+  .reply-composer-dock,
+  .sent-heart-burst,
+  .secret-glass-page,
+  .pin-shake {
+    animation: none !important;
+  }
+
+  .heart-thread-path-draw,
+  .heart-thread-path-reset,
+  .heartbeat-thread-draw,
+  .heartbeat-thread-reset,
+  .tangled-thread-draw,
+  .tangled-thread-reset,
+  .triple-heart-thread-draw,
+  .triple-heart-thread-reset,
+  .scroll-reveal-item,
+  .speech-bubble-pop,
+  .music-banner-panel,
+  .signboard-reveal,
+  .letter-stagger-item,
+  .quote-bracket-card {
+    transition: none !important;
+    filter: none !important;
+  }
+}
