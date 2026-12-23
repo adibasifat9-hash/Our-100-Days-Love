@@ -2381,7 +2381,7 @@ export const WishLetterPage: React.FC<WishLetterPageProps> = ({
                   তোমার মনের কথা তুমি বলতে পারো
                 </h4>
                 <p className="font-sans-bn text-[12.5px] sm:text-[13.5px] text-[#7D4B3B] mb-5 leading-relaxed">
-                  নিচের বক্সে লিখে পাঠিয়ে দাও — সর্বোচ্চ ১০,০০০ অক্ষরে।
+                  নিচের বক্সে লিখে পাঠিয়ে দাও।
                 </p>
 
                 {/* Glassmorphic Comment Box Trigger (clicking opens the floating keyboard-safe composer!) */}
@@ -2419,7 +2419,7 @@ export const WishLetterPage: React.FC<WishLetterPageProps> = ({
 
                   <div className="mt-3.5 pt-2.5 border-t border-[#8C1420]/10 flex items-center justify-between text-[11.5px] font-sans-bn">
                     <span className="text-[#8C4B42] font-medium">
-                      {replyDraft.length.toLocaleString('bn-BD')} / ১০,০০০ অক্ষর
+                      {replyDraft.trim() ? 'অসম্পূর্ণ লেখা সংরক্ষিত' : 'গোপনে পৌঁছে যাবে'}
                     </span>
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#8C101C]">
                       <span>লিখুন</span>
@@ -2543,20 +2543,11 @@ export const WishLetterPage: React.FC<WishLetterPageProps> = ({
                 className="w-full max-h-[34dvh] min-h-[104px] resize-none rounded-[18px] px-4 py-3 font-letter-bn text-[15px] leading-[1.8] text-[#3E1B16] placeholder:text-[#8C5B4D]/65 bg-white/78 border border-[#8C1420]/20 focus:outline-none focus:border-[#9E1422]/55 focus:ring-2 focus:ring-[#9E1422]/15"
               />
 
-              {/* Subtle character progress bar */}
-              <div className="w-full h-[3px] rounded-full bg-[#8C1420]/10 overflow-hidden mt-2.5 mb-2">
-                <div
-                  className="h-full rounded-full transition-all duration-150"
-                  style={{
-                    width: `${Math.min(100, (replyDraft.length / MAX_REPLY_CHARS) * 100)}%`,
-                    background: 'linear-gradient(90deg, #C88D2C 0%, #9E1422 100%)',
-                  }}
-                />
-              </div>
-
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-3 mt-3">
                 <span className="font-sans-bn text-[12px] font-medium text-[#7D4B3B]">
-                  {replyDraft.length.toLocaleString('bn-BD')} / ১০,০০০ অক্ষর
+                  {replyDraft.length > 0
+                    ? `${replyDraft.length.toLocaleString('bn-BD')} অক্ষর`
+                    : ''}
                 </span>
 
                 <button
